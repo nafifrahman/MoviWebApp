@@ -35,7 +35,7 @@ I built this project for the Masterschool GenAI Engineering program. It turns a 
 Copy the HTTPS URL from this repository’s **Code** menu and substitute it for `YOUR_REPOSITORY_URL`:
 
 ```bash
-git clone https://github.com/nafifrahman/MoviWebApp.git
+git clone https://github.com/nafifrahman/MoviWebApp.git MoviWebApp
 cd MoviWebApp
 ```
 
