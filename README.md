@@ -2,7 +2,7 @@
 
 MoviWeb is a Flask web app for keeping a list of favorite movies. Create a profile, search for a movie by title, and the app fetches its details from OMDb and saves them to SQLite.
 
-**Live demo:** [Open MoviWeb](https://YOUR_PYTHONANYWHERE_HOST)
+**Live demo:** [Open MoviWeb](nafif92.pythonanywhere.com)
 
 I built this project for the Masterschool GenAI Engineering program. It turns a command-line movie app into a web app with HTML forms, a database, and a responsive layout.
 
