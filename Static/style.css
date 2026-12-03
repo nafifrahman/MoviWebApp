@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #172033;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.site-header {
+  padding: 1rem 1.5rem;
+  background: #245cdb;
+}
+
+.site-header a {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.container {
+  width: min(94%, 68rem);
+  margin: 1.5rem auto;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.movie-card {
+  min-width: 0;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #dfe5ef;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgb(23 32 51 / 8%);
+  overflow-wrap: anywhere;
+}
+
+.poster,
+.poster-placeholder {
+  width: 100%;
+  height: 15rem;
+  background: #edf1f8;
+  border-radius: 0.5rem;
+}
+
+.poster {
+  display: block;
+  object-fit: contain;
+}
+
+.poster-placeholder {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.movie-card h2 {
+  margin: 0.75rem 0 0.5rem;
+}
+
+.movie-card p {
+  margin: 0.25rem 0;
+}
+
+.movie-form {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+  margin: 0.9rem 0 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.4rem;
+}
+
+input {
+  max-width: 100%;
+  border: 1px solid #9aa8bd;
+}
+
+.movie-form input {
+  width: 100%;
+}
+
+button {
+  border: 0;
+  background: #245cdb;
+  color: white;
+  cursor: pointer;
+}
+
+button.danger {
+  background: #af2436;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+:focus-visible {
+  outline: 3px solid #1d428f;
+  outline-offset: 3px;
+}
+
+.notice.error {
+  color: #941b2a;
+}
+
+.notice.success {
+  color: #1b653e;
+}

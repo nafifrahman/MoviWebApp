@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <a href="{{ url_for('index') }}">Back to Users</a>
+  <h1>Movies for {{ user.name }}</h1>
+
+  <form action="{{ url_for('add_movie', user_id=user.id) }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="title">Movie title</label>
+    <input id="title" name="title" required maxlength="200">
+
+    <button type="submit">Add movie</button>
+  </form>
+
+  <div class="movie-grid">
+    {% for movie in movies %}
+      <article class="movie-card">
+        {% if movie.poster_url %}
+          <img class="poster"
+               src="{{ movie.poster_url }}"
+               alt="Poster for {{ movie.name }}">
+        {% else %}
+          <div class="poster-placeholder">No poster available</div>
+        {% endif %}
+
+        <h2>{{ movie.name }}</h2>
+        <p>Year: {{ movie.year or "Unknown" }}</p>
+        <p>Director: {{ movie.director or "Unknown" }}</p>
+
+        <form class="movie-form"
+              action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}"
+              method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <label for="edit-title-{{ movie.id }}">Edit title</label>
+          <input id="edit-title-{{ movie.id }}"
+                 name="title"
+                 value="{{ movie.name }}"
+                 required
+                 maxlength="200">
+
+          <button type="submit">Update</button>
+        </form>
+
+        <form action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}"
+              method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="danger" type="submit">Delete</button>
+        </form>
+      </article>
+    {% else %}
+      <p>No movies yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
